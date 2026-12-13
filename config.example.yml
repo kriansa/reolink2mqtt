@@ -1,0 +1,30 @@
+# Copy to config.yml and adjust. The two passwords are never written here: they come from the
+# REOLINK2MQTT_MQTT_PASSWORD and REOLINK2MQTT_CAMERA_PASSWORD environment variables.
+
+mqtt:
+  host: mqtt.example.com
+  # Optional: defaults to 8883 with TLS, 1883 without.
+  # port: 8883
+  username: reolink2mqtt
+  # Optional, defaults to true. TLS checks the broker's certificate against the system's CAs.
+  # tls: true
+
+# The account the bridge logs in to the cameras with. It is the same on every camera.
+camera_login:
+  username: admin
+
+cameras:
+  # `name` becomes a level of every topic and the start of the camera's Home Assistant entity ids,
+  # so it uses only lowercase letters, digits and '_'. `display_name` is optional free text for the
+  # device's name in Home Assistant; it defaults to `name`. `detections` lists what to publish, from
+  # motion, person, vehicle, pet, face, package and visitor (the doorbell button). List only what
+  # the camera can actually detect: anything else shows up in Home Assistant as an entity that is
+  # always off.
+  - name: doorbell
+    display_name: Front door
+    host: 192.0.2.10
+    detections: [motion, person, vehicle, pet, face, package, visitor]
+
+  - name: gate
+    host: 192.0.2.11
+    detections: [motion]
