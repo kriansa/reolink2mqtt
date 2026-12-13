@@ -112,7 +112,20 @@ make image    # build the container image locally
 attributes. [tests/test_camera.py](tests/test_camera.py) fails if an upgrade moves them; never
 bump it without running the tests.
 
-Pushing a tag builds the image and publishes it to `ghcr.io/kriansa/reolink2mqtt:<tag>`.
+## Releasing
+
+Set `version` in `pyproject.toml`, commit, then tag the commit `vX.Y.Z` with the same version and
+push the tag. GitHub Actions runs the lint and the tests, builds the image and publishes it as
+`ghcr.io/kriansa/reolink2mqtt:vX.Y.Z`.
+
+- **While the GitHub repository is private, so is the image**, and pulling it needs a token with
+  `read:packages`. The build also skips GitHub's provenance attestation, which GitHub only offers
+  private repositories on its Enterprise plan; it comes back by itself if the repository is made
+  public.
+- **The repository lives on Forgejo and is mirrored to GitHub**, and the mirror's token is not
+  allowed to change GitHub workflows. A commit that touches `.github/workflows/` therefore has to
+  reach GitHub through `git push mirror` as well, or the mirror stops syncing; its error shows in
+  the repository's mirror settings on Forgejo.
 
 ## License
 
